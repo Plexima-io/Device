@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-hero-test>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,8 +8,9 @@
 !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
 oaiq("init",{pixelId:"HFNN5hLCtY4DnT6svjq37Z"});
 </script>
-<title>Inteligentní paměť pro pracovní rozhovory | Plexima</title>
-<meta name="description" content="Zachyťte důležité informace z rozhovorů, uchovejte jejich kontext a napojte je na CRM, úkoly a další firemní systémy.">
+<title>Inteligentní paměť firmy z porad a schůzek, napojená na vaše systémy | Plexima</title>
+<meta name="description" content="Rozhodnutí, úkoly a souvislosti z porad, schůzek a hovorů napojíme na CRM, projektové nástroje a e-mail. Postupně z nich vzniká inteligentní paměť firmy pro tým i AI agenty.">
+<script src="/assets/mereni.js?v=7"></script>
 <link rel="icon" href="/Fotky/favicon.ico" sizes="32x32">
 <link rel="icon" href="/Fotky/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/Fotky/apple-touch-icon.png">
@@ -17,6 +18,7 @@ oaiq("init",{pixelId:"HFNN5hLCtY4DnT6svjq37Z"});
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/nav.css">
+<link rel="stylesheet" href="/assets/homepage-interakce.css?v=7">
 <style>
 :root {
   --yellow: #FEC710;
@@ -1963,6 +1965,255 @@ html.no-motion .how-visual * { animation: none !important; }
   .footer-mid { flex-wrap: wrap; }
   .footer-subscribe { margin-left: 0; }
 }
+
+/* ---------- Homepage 2026-11: hero A/B ---------- */
+.hero-variant { display: none; }
+html:not([data-hero="b"]) .hero-variant[data-variant="a"],
+html[data-hero="b"] .hero-variant[data-variant="b"] { display: grid; }
+.hero-calc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.hero-calc-link:hover { color: var(--ink-soft); }
+.hero-calc-link svg { transition: transform .2s ease; }
+.hero-calc-link:hover svg { transform: translateX(3px); }
+
+.hero-cta-note { margin-top: 14px; font-size: 15px; color: var(--caption); }
+
+/* Varianta A: výstupy ze schůzky */
+.out-panel {
+  background: var(--soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 36px);
+}
+.out-card, .out-tile {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.out-card { padding: 20px 22px; }
+.out-head { display: flex; align-items: center; gap: 14px; }
+.out-icon, .out-tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+.out-icon { width: 40px; height: 40px; background: rgba(77,171,247,.1); }
+.out-head strong { display: block; font-size: 16px; line-height: 1.3; color: #17173A; }
+.out-head small { display: block; font-size: 13px; color: #8A90A2; margin-top: 2px; }
+.out-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.out-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #F1F4F9;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #3A3A6B;
+}
+.out-chips i {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #3FB27F;
+}
+.out-chips i::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2.5px;
+  width: 4px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 1.7px 1.7px 0;
+  transform: rotate(45deg);
+}
+.out-flow { width: 0; height: 34px; margin: 0 auto; border-left: 2px dashed #CDD5E1; }
+.out-tiles { display: flex; flex-direction: column; gap: 12px; }
+.out-tile { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.out-tile-icon { width: 44px; height: 44px; background: var(--soft); }
+.out-tile-body { flex: 1; min-width: 0; }
+.out-tile-body strong { display: block; font-size: 15px; line-height: 1.3; font-weight: 600; color: #17173A; }
+.out-tile-body small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3FB27F;
+}
+.out-tile-body small i { width: 6px; height: 6px; border-radius: 50%; background: #3FB27F; }
+.out-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3FB27F;
+}
+
+/* Varianta B: paměť a dotaz */
+.mem-panel {
+  background: var(--soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 36px);
+}
+.mem-panel img { display: block; width: 78%; height: auto; margin: 0 auto; }
+.chat-card {
+  position: relative;
+  margin-top: 12px;
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+.chat-q { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.chat-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font: 800 15px/1 var(--font-heading);
+}
+.chat-q p { font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.chat-a { padding-top: 14px; }
+.chat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #2F8FD8;
+}
+.chat-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
+.chat-a p { margin-top: 6px; font-size: 15.5px; line-height: 1.55; color: var(--ink); }
+.chat-sources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chat-sources span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid #E3E8F0;
+  border-radius: 999px;
+  background: #F1F4F9;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3A3A6B;
+}
+.chat-sources span::before {
+  content: "";
+  width: 9px;
+  height: 11px;
+  border: 1.5px solid #4DABF7;
+  border-radius: 2px;
+}
+
+/* ---------- Pruh důvěry ---------- */
+.trust-bar { padding: 28px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.trust-bar-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 28px;
+}
+.trust-bar-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+.trust-bar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: rgba(110,193,228,.16);
+}
+
+/* Text čekající na potvrzení Pleximou */
+.trust-bar-link { color: inherit; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.k-overeni {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(254,199,16,.3);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Kalkulačka: Kč ---------- */
+.calc-money { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.calc-money div { padding: 14px 16px; border-radius: var(--radius-md); background: var(--soft); }
+.calc-money span { display: block; font-size: 13px; color: var(--muted); }
+.calc-money strong { font: 800 clamp(20px, 2.4vw, 26px)/1.25 var(--font-heading); color: var(--ink); white-space: nowrap; }
+
+/* ---------- Proč Plexima: 4 karty ---------- */
+.trust-cards-4 { grid-template-columns: repeat(4, 1fr); margin-top: 48px; }
+
+/* ---------- Přilepené CTA na mobilu ---------- */
+.sticky-cta { display: none; }
+
+@media (max-width: 1024px) {
+  .trust-cards-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .trust-bar-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .sticky-cta {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.96);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 20px rgba(31,23,65,.08);
+  }
+  .sticky-cta .btn { width: 100%; }
+  body { padding-bottom: 80px; }
+  .hero-cta .btn { width: 100%; }
+}
+@media (max-width: 560px) {
+  .trust-cards-4 { grid-template-columns: 1fr; }
+  .trust-bar-list li { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 14px; }
+  .calc-money { grid-template-columns: 1fr; }
+  .out-tile { padding: 12px; gap: 12px; }
+  .out-tile-icon { width: 38px; height: 38px; }
+}
 </style>
 </head>
 <body>
@@ -1975,23 +2226,30 @@ html.no-motion .how-visual * { animation: none !important; }
     </button>
     <nav class="main-nav" aria-label="Hlavní navigace">
       <a href="#jak-to-funguje">Jak to funguje</a>
-      <div class="nav-dd">
-        <button type="button" class="nav-dd-toggle" aria-expanded="false">Zařízení
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="nav-dd-menu">
-          <a href="/co-je-plaud">Plaud</a>
-          <a href="/co-je-omi">Omi</a>
-        </div>
-      </div>
-      <a href="priklady">Příklady z praxe</a>
+      <a href="#integrace">Integrace</a>
+      <a href="#faq">FAQ</a>
+      <template data-sekce="menu-zarizeni">
+            <div class="nav-dd">
+              <button type="button" class="nav-dd-toggle" aria-expanded="false">Zařízení
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="nav-dd-menu">
+                <a href="/co-je-plaud">Plaud</a>
+                <a href="/co-je-omi">Omi</a>
+              </div>
+            </div>
+      </template>
+      <template data-sekce="menu-priklady">
+            <a href="priklady">Příklady z praxe</a>
+      </template>
     </nav>
     <div class="header-cta">
-      <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener">Domluvit konzultaci</a>
+      <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="header">Domluvit konzultaci</a>
     </div>
   </div>
 </header>
 
+<template data-sekce="hero-puvodni">
 <!-- HERO -->
 <section class="hero" id="jak-to-funguje">
   <div class="container hero-grid">
@@ -2054,6 +2312,115 @@ html.no-motion .how-visual * { animation: none !important; }
     </div>
   </div>
 </section>
+</template>
+
+<!-- HERO (A/B test: varianta se volí v <head> přes /assets/mereni.js, ?v=a nebo ?v=b) -->
+<section class="hero" id="uvod">
+  <div class="container hero-grid hero-variant" data-variant="a">
+    <div>
+      <span class="eyebrow">Inteligentní paměť firmy</span>
+      <h1>Každá firma přemýšlí nahlas. Málokterá si to pamatuje.</h1>
+      <p class="hero-sub">Na poradách, telefonátech a schůzkách vaše firma denně rozhoduje, slibuje a vymýšlí. Plexima z toho skládá firemní mozek: pamatuje si rozhodnutí i souvislosti, zapíše je do CRM a projektových nástrojů a odpoví, kdykoli se zeptáte.</p>
+      <div class="hero-cta">
+        <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="hero">Ukázat, jak by to fungovalo u nás</a>
+      </div>
+      <p class="hero-cta-note">30 minut, nezávazně. Na vašich procesech.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="live-demo" id="live-demo" role="img" aria-label="Ukázka: z přepisu porady se vyberou rozhodnutí, úkol a follow-up a zapíšou se do CRM, projektového nástroje a e-mailu">
+        <div class="ld-transcript">
+          <div class="ld-head"><span class="ld-rec" aria-hidden="true"></span>Porada vedení<span class="ld-time">přepis</span></div>
+          <p class="ld-line"><b>Petra</b>Spuštění pilotu <mark data-tag="0">posuneme na 15. dubna</mark>.</p>
+          <p class="ld-line"><b>Tomáš</b><mark data-tag="1">Napojení CRM připraví Martin</mark> do konce března.</p>
+          <p class="ld-line"><b>Petra</b>Klientovi <mark data-tag="2">pošleme shrnutí ještě dnes</mark>.</p>
+        </div>
+        <div class="ld-cards">
+          <div class="ld-card" data-card="0">
+            <span class="ld-card-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="2.5" y="4" width="17" height="14" rx="2" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><circle cx="7.5" cy="9.5" r="2.1" stroke="#3A3A6B" stroke-width="1.4" fill="none"/><path d="M4.6 15c0-1.8 1.3-2.7 2.9-2.7s2.9 0.9 2.9 2.7" stroke="#3A3A6B" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M13.5 8.5h3.5 M13.5 11.5h3.5 M13.5 14.5h2" stroke="#3A3A6B" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+            <span class="ld-card-body"><small>CRM záznam</small><strong>Pilot posunut na 15. 4.</strong></span>
+            <span class="ld-ok"><svg width="11" height="11" viewBox="0 0 13 13"><path d="M3 6.6 L5.5 9.1 L10 3.9" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="ld-card" data-card="1">
+            <span class="ld-card-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="3" y="4" width="4.6" height="14" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><rect x="9.2" y="4" width="4.6" height="9.5" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><rect x="15.4" y="4" width="4.6" height="11" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/></svg></span>
+            <span class="ld-card-body"><small>Úkol v projektovém nástroji</small><strong>Martin: napojení CRM do 31. 3.</strong></span>
+            <span class="ld-ok"><svg width="11" height="11" viewBox="0 0 13 13"><path d="M3 6.6 L5.5 9.1 L10 3.9" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="ld-card" data-card="2">
+            <span class="ld-card-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="2.5" y="4.5" width="17" height="13" rx="2" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><path d="M3.5 6l7.5 6 7.5-6" stroke="#3A3A6B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ld-card-body"><small>Follow-up e-mail</small><strong>Shrnutí pro klienta odesláno</strong></span>
+            <span class="ld-ok"><svg width="11" height="11" viewBox="0 0 13 13"><path d="M3 6.6 L5.5 9.1 L10 3.9" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+        <span class="ld-chip" data-chip="0" aria-hidden="true">Rozhodnutí</span>
+        <span class="ld-chip" data-chip="1" aria-hidden="true">Úkol</span>
+        <span class="ld-chip" data-chip="2" aria-hidden="true">Follow-up</span>
+      </div>
+    </div>
+  </div>
+  <div class="container hero-grid hero-variant" data-variant="b">
+    <div>
+      <span class="eyebrow">Víc než přepis</span>
+      <h1>Vaše přepisy vědí všechno. Jen se jich nikdo neptá.</h1>
+      <p class="hero-sub">Plaud, Omi, Fireflies, Teams nebo Zoom: nahrávky už máte. Plexima je propojí do jednoho firemního mozku, napojí na CRM a projektové nástroje a z hromady textu udělá odpovědi pro lidi i AI agenty.</p>
+      <div class="hero-cta">
+        <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="hero">Ukázat, co v našich přepisech je</a>
+      </div>
+      <p class="hero-cta-note">Napojíme nástroje, které už používáte.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="mem-panel">
+        <img src="Fotky/intel.png" alt="Rozhovory se ukládají do inteligentní paměti, která propojuje informace v čase a vytváří dostupný kontext, souvislosti, rozhodnutí a know-how">
+        <div class="chat-card">
+          <div class="chat-q">
+            <span class="chat-avatar" aria-hidden="true">?</span>
+            <p>Proč jsme posunuli spuštění pilotu?</p>
+          </div>
+          <div class="chat-a">
+            <span class="chat-label"><i></i>Inteligentní paměť</span>
+            <p>Start závisí na napojení CRM, dohodnuto na poradě 12. 3.</p>
+            <div class="chat-sources">
+              <span>Porada 12. 3.</span>
+              <span>Projektová schůzka 2. 4.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BĚŽÍCÍ PÁS LOG -->
+<section class="logo-marquee" aria-label="Nástroje, na které výstupy napojujeme">
+  <div class="container"><p class="lm-title">Výstupy napojíme na nástroje, které už používáte</p></div>
+  <div class="lm-viewport">
+    <ul class="lm-track"><li><img src="Fotky/loga/creatio.png" alt="" width="22" height="22" loading="lazy">Creatio</li><li><img src="Fotky/loga/make.png" alt="" width="22" height="22" loading="lazy">Make</li><li><img src="Fotky/loga/microsoft365.png" alt="" width="22" height="22" loading="lazy">Microsoft 365 / Outlook</li><li><img src="Fotky/loga/teams.png" alt="" width="22" height="22" loading="lazy">Teams</li><li><img src="Fotky/loga/google.png" alt="" width="22" height="22" loading="lazy">Google Workspace</li><li><img src="Fotky/loga/slack.png" alt="" width="22" height="22" loading="lazy">Slack</li><li><img src="Fotky/loga/pipedrive.png" alt="" width="22" height="22" loading="lazy">Pipedrive</li><li><img src="Fotky/loga/salesforce.png" alt="" width="22" height="22" loading="lazy">Salesforce</li><li><img src="Fotky/loga/freelo.png" alt="" width="22" height="22" loading="lazy">Freelo</li><li><img src="Fotky/loga/asana.png" alt="" width="22" height="22" loading="lazy">Asana</li><li><img src="Fotky/loga/clickup.png" alt="" width="22" height="22" loading="lazy">ClickUp</li><li><img src="Fotky/loga/notion.png" alt="" width="22" height="22" loading="lazy">Notion</li><li><img src="Fotky/loga/zapier.png" alt="" width="22" height="22" loading="lazy">Zapier</li></ul>
+    <ul class="lm-track" aria-hidden="true"><li><img src="Fotky/loga/creatio.png" alt="" width="22" height="22" loading="lazy">Creatio</li><li><img src="Fotky/loga/make.png" alt="" width="22" height="22" loading="lazy">Make</li><li><img src="Fotky/loga/microsoft365.png" alt="" width="22" height="22" loading="lazy">Microsoft 365 / Outlook</li><li><img src="Fotky/loga/teams.png" alt="" width="22" height="22" loading="lazy">Teams</li><li><img src="Fotky/loga/google.png" alt="" width="22" height="22" loading="lazy">Google Workspace</li><li><img src="Fotky/loga/slack.png" alt="" width="22" height="22" loading="lazy">Slack</li><li><img src="Fotky/loga/pipedrive.png" alt="" width="22" height="22" loading="lazy">Pipedrive</li><li><img src="Fotky/loga/salesforce.png" alt="" width="22" height="22" loading="lazy">Salesforce</li><li><img src="Fotky/loga/freelo.png" alt="" width="22" height="22" loading="lazy">Freelo</li><li><img src="Fotky/loga/asana.png" alt="" width="22" height="22" loading="lazy">Asana</li><li><img src="Fotky/loga/clickup.png" alt="" width="22" height="22" loading="lazy">ClickUp</li><li><img src="Fotky/loga/notion.png" alt="" width="22" height="22" loading="lazy">Notion</li><li><img src="Fotky/loga/zapier.png" alt="" width="22" height="22" loading="lazy">Zapier</li></ul>
+  </div>
+</section>
+
+<!-- PRUH DŮVĚRY -->
+<section class="trust-bar" aria-label="Na čem stavíme">
+  <div class="container">
+    <ul class="trust-bar-list">
+      <li>
+        <span class="trust-bar-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 2.5l7 3v5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9v-5l7-3z" stroke="#1F1741" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.8 11l2.2 2.2 4.2-4.4" stroke="#1F1741" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Souhlas a pravidla nahrávání nastavíme s vámi
+      </li>
+      <li>
+        <span class="trust-bar-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="4.5" y="9.5" width="13" height="9" rx="2" stroke="#1F1741" stroke-width="1.7"/><path d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5" stroke="#1F1741" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <a href="#faq-data" class="trust-bar-link">Data v EU</a>
+      </li>
+      <li>
+        <span class="trust-bar-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M4 5.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3.5v-3.5a2 2 0 0 1-2-2v-7z" stroke="#1F1741" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 8.5h6M8 11h4" stroke="#1F1741" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        Funguje česky
+      </li>
+      <li>
+        <span class="trust-bar-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M9.2 12.8l3.6-3.6" stroke="#1F1741" stroke-width="1.7" stroke-linecap="round"/><path d="M12 6.4l1.6-1.6a3 3 0 0 1 4.2 4.2L16.2 10.6M9.8 15.6L8.2 17.2a3 3 0 0 1-4.2-4.2L5.6 11.4" stroke="#1F1741" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        Napojení na nástroje, které už používáte
+      </li>
+    </ul>
+  </div>
+</section>
 
 <!-- BOLEST -->
 <section class="section-soft" id="bolest">
@@ -2089,207 +2456,111 @@ html.no-motion .how-visual * { animation: none !important; }
   </div>
 </section>
 
-<section id="zmena">
-  <div class="container">
-    <div class="flip-grid2">
-      <div class="reveal">
-        <span class="eyebrow">Inteligentní paměť</span>
-        <h2 class="section-title">Důležité informace bývají skryté mezi řádky.</h2>
-        <p class="section-lead">Jednotlivé detaily začnou dávat smysl až ve spojení s tím, co zaznělo dříve. Inteligentní paměť je propojí a umožní vám se k nim vracet, ptát se na ně a využívat je při další práci.</p>
-        <div class="flip-list reveal-stagger">
-          <div class="flip-item" style="--i:0">
-            <h3>Podstatné nezapadne</h3>
-            <p>Důležité detaily, nápady a důvody rozhodnutí zůstávají spojené s kontextem, ve kterém zazněly.</p>
-          </div>
-          <div class="flip-item" style="--i:1">
-            <h3>Souvislosti se propojují</h3>
-            <p>Rozhovory o stejném klientovi, tématu nebo projektu postupně skládají ucelenější obraz.</p>
-          </div>
-          <div class="flip-item" style="--i:2">
-            <h3>Odpovědi z kontextu</h3>
-            <p>Zeptejte se na klienta nebo důležité téma. Inteligentní paměť propojí předchozí rozhovory a doporučí, na co se zaměřit dál.</p>
-          </div>
-        </div>
-      </div>
-      <div class="flip-visual reveal">
-        <img src="Fotky/intel.png" alt="Rozhovory se ukládají do inteligentní paměti, která propojuje informace v čase a vytváří dostupný kontext, souvislosti, rozhodnutí a know-how">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FLIP -->
-<!-- VYTVOŘENO PRO SKUTEČNOU PRÁCI -->
-<section class="section-soft" id="scenare">
+<!-- SROVNÁNÍ: BEZ PAMĚTI / S PLEXIMA -->
+<section id="srovnani">
   <div class="container">
     <div class="reveal">
-      <span class="eyebrow">Inteligentní paměť v praxi</span>
-      <h2 class="section-title">Každá profese potřebuje pamatovat něco jiného.</h2>
-      <p class="section-lead">Inteligentní paměť z každého rozhovoru uchová to podstatné a postupně buduje know-how, ke kterému se můžete kdykoli vrátit.</p>
-      <a href="priklady" class="section-link">Zobrazit příklady z praxe
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <span class="eyebrow">Rozdíl</span>
+      <h2 class="section-title">Stejné porady. Jiný výsledek.</h2>
+      <p class="section-lead">Posuňte jezdcem a podívejte se, co se změní, když informace z rozhovorů nezůstanou ležet v poznámkách.</p>
     </div>
-    <div class="carousel reveal" data-carousel data-interval="4500">
-      <div class="work-cards carousel-track">
-        <!-- FOTKA: finanční poradce na schůzce s klientem -->
-        <article class="work-card">
-          <div class="work-media">
-            <img src="Fotky/obchodni-jednani.webp" alt="Finanční poradce na schůzce s klientem, na krku má nahrávací zařízení Omi" loading="lazy">
-          </div>
-          <div class="work-content">
-            <span class="work-badge">Finanční poradci</span>
-            <h3 class="work-headline">Ušetřete desítky minut před každou schůzkou</h3>
-            <div class="work-proof">
-              <p class="work-proof-now">Před schůzkou si vybavíte jen to, co jste si sami zapsali.</p>
-              <p class="work-proof-gain">Víte, co klient minule odmítl a jaké obavy se u něj opakují.</p>
-            </div>
-            <a href="/scenare/financni-poradci" class="btn work-case">Zobrazit scénář</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media">
-            <img src="Fotky/makler.png" alt="Realitní makléř na prohlídce nemovitosti se zájemcem" loading="lazy">
-          </div>
-          <div class="work-content">
-            <span class="work-badge">Realitní makléři</span>
-            <h3 class="work-headline">Méně zbytečných prohlídek, rychlejší rozhodnutí</h3>
-            <div class="work-proof">
-              <p class="work-proof-now">Zájemce řekne, co chce, a rozhodne se podle něčeho jiného.</p>
-              <p class="work-proof-gain">Z hovorů vyjde, podle čeho se rozhoduje, i když to sám nepojmenuje.</p>
-            </div>
-            <a href="/scenare/realitni-maklery" class="btn work-case">Zobrazit scénář</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media">
-            <img src="Fotky/ucetni.png" alt="Účetní při konzultaci s klientem" loading="lazy">
-          </div>
-          <div class="work-content">
-            <span class="work-badge">Daňoví a účetní poradci</span>
-            <h3 class="work-headline">Přestaňte hodiny dohledávat a urgovat podklady</h3>
-            <div class="work-proof">
-              <p class="work-proof-now">Sběr podkladů od klienta standardně zabere hodiny.</p>
-              <p class="work-proof-gain">Víte dopředu, které podklady u kterého klienta chybí opakovaně.</p>
-            </div>
-            <a href="/scenare/danovi-poradci" class="btn work-case">Zobrazit scénář</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media">
-            <img src="Fotky/veterinar.png" alt="Veterinář při vyšetření zvířete s majitelem" loading="lazy">
-          </div>
-          <div class="work-content">
-            <span class="work-badge">Veterináři</span>
-            <h3 class="work-headline">Celý vývoj pacienta během jedné minuty</h3>
-            <div class="work-proof">
-              <p class="work-proof-now">Historie pacienta je roztříštěná do samostatných záznamů.</p>
-              <p class="work-proof-gain">Vidíte, které potíže se vracejí a co jim v minulosti předcházelo.</p>
-            </div>
-            <a href="/scenare/veterinari" class="btn work-case">Zobrazit scénář</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media">
-            <img src="Fotky/doctor.png" alt="Lékař při konzultaci s pacientem v ordinaci" loading="lazy">
-          </div>
-          <div class="work-content">
-            <span class="work-badge">Lékaři a kliniky</span>
-            <h3 class="work-headline">Více času pacientovi, méně skládání historie</h3>
-            <div class="work-proof">
-              <p class="work-proof-now">Historii pacienta skládáte na začátku návštěvy z poznámek.</p>
-              <p class="work-proof-gain">Souhrn upozorní na změny a nesrovnalosti, které se snadno přehlédnou.</p>
-            </div>
-            <a href="/scenare/lekari-kliniky" class="btn work-case">Zobrazit scénář</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media">
-            <img src="Fotky/psycholog.png" alt="Psycholog při terapeutickém sezení" loading="lazy">
-          </div>
-          <div class="work-content">
-            <span class="work-badge">Psychologové a psychoterapeuti</span>
-            <h3 class="work-headline">Připravte se na další sezení za pár minut</h3>
-            <div class="work-proof">
-              <p class="work-proof-now">Každé sezení zůstává v poznámkách samo za sebe.</p>
-              <p class="work-proof-gain">Uvidíte témata, která se u klienta vracejí, i když je pojmenuje jinak.</p>
-            </div>
-            <a href="/scenare/psychologove" class="btn work-case">Zobrazit scénář</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media">
-            <img src="Fotky/projektant.png" alt="Architekt nad výkresy s klientem" loading="lazy">
-          </div>
-          <div class="work-content">
-            <span class="work-badge">Architekti a projektanti</span>
-            <h3 class="work-headline">Žádné přepracování kvůli zapomenuté dohodě</h3>
-            <div class="work-proof">
-              <p class="work-proof-now">Proč se rozhodlo takhle, dohledáváte hodiny v mailech a zápisech.</p>
-              <p class="work-proof-gain">Doložíte, kdo změnu vyžádal a s jakým zadáním, dřív než vznikne spor.</p>
-            </div>
-            <a href="/scenare/architekti-projektanti" class="btn work-case">Zobrazit scénář</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media">
-            <img src="Fotky/autotechnik.png" alt="Příjem vozidla v autoservisu, mechanik se zákazníkem" loading="lazy">
-          </div>
-          <div class="work-content">
-            <span class="work-badge">Autoservisy</span>
-            <h3 class="work-headline">Kratší diagnostika, méně návratů se závadou</h3>
-            <div class="work-proof">
-              <p class="work-proof-now">Zadání pro mechanika vzniká od ruky a detaily v něm chybí.</p>
-              <p class="work-proof-gain">Poznáte, které závady se u stejného modelu opakují, a zkrátíte diagnostiku.</p>
-            </div>
-            <a href="/scenare/autoservisy" class="btn work-case">Zobrazit scénář</a>
-          </div>
-        </article>
+    <div class="cmp reveal" id="cmp" style="--pos:50%">
+      <div class="cmp-pane cmp-before" aria-hidden="true">
+        <span class="cmp-label">Bez paměti</span>
+        <div class="cmp-note n1"><strong>Zápis z porady 12. 3.</strong><span>(nedokončený)</span></div>
+        <div class="cmp-note n2"><strong>Úkoly??</strong><span>CRM někdo, termín ?</span></div>
+        <div class="cmp-note n3"><strong>RE: RE: Fwd: zápis</strong><span>Posílám znovu, kde je verze 3?</span></div>
+        <div class="cmp-toast t1"><span class="cmp-dot"></span><strong>Kdo to měl udělat?</strong><span>Tým · před 2 dny</span></div>
+        <div class="cmp-toast t2"><span class="cmp-dot"></span><strong>Na co jsme se domluvili s klientem?</strong><span>Vedení · včera</span></div>
+        <div class="cmp-note n4"><strong>poznámky_final_v2.docx</strong><span>Upraveno: neznámo kdy</span></div>
       </div>
-      <div class="carousel-nav">
-        <button type="button" class="car-btn car-prev" aria-label="Předchozí">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button type="button" class="car-btn car-next" aria-label="Další">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+      <div class="cmp-pane cmp-after" aria-hidden="true">
+        <span class="cmp-label">S Plexima</span>
+        <div class="cmp-sys s1"><span class="cmp-sys-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="2.5" y="4" width="17" height="14" rx="2" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><circle cx="7.5" cy="9.5" r="2.1" stroke="#3A3A6B" stroke-width="1.4" fill="none"/><path d="M4.6 15c0-1.8 1.3-2.7 2.9-2.7s2.9 0.9 2.9 2.7" stroke="#3A3A6B" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M13.5 8.5h3.5 M13.5 11.5h3.5 M13.5 14.5h2" stroke="#3A3A6B" stroke-width="1.3" stroke-linecap="round"/></svg></span><span><small>CRM záznam</small><strong>Pilot posunut na 15. 4.</strong><em>Porada 12. 3. · rozhodnutí s důvodem</em></span></div>
+        <div class="cmp-sys s2"><span class="cmp-sys-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="3" y="4" width="4.6" height="14" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><rect x="9.2" y="4" width="4.6" height="9.5" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><rect x="15.4" y="4" width="4.6" height="11" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/></svg></span><span><small>Úkol · Martin</small><strong>Napojení CRM do 31. 3.</strong><em>Projektový nástroj · přiřazeno</em></span></div>
+        <div class="cmp-sys s3"><span class="cmp-sys-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="2.5" y="4.5" width="17" height="13" rx="2" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><path d="M3.5 6l7.5 6 7.5-6" stroke="#3A3A6B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><small>Follow-up e-mail</small><strong>Shrnutí odesláno klientovi</strong><em>Dnes 14:05 · další kroky v příloze</em></span></div>
+        <div class="cmp-sys s4"><span class="cmp-sys-icon cmp-ask">?</span><span><small>Dotaz týmu</small><strong>Proč jsme posunuli pilot?</strong><em>Odpověď z porady 12. 3.</em></span></div>
       </div>
+      <div class="cmp-handle" aria-hidden="true"><span></span></div>
+      <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="Porovnání: vlevo bez paměti, vpravo s Plexima">
     </div>
   </div>
 </section>
 
-<!-- PARTNER: PROSPIRIO HUB -->
-<section class="partner-band" aria-labelledby="partner-title">
-  <div class="container">
-    <div class="partner-intro reveal">
-      <span class="eyebrow">Partnerské řešení</span>
-      <h2 id="partner-title">Zjistěte, proč se obchody vyhrávají nebo ztrácejí</h2>
-      <p>Inteligentní paměť zaměřená na výkon celého obchodního týmu.</p>
-    </div>
-    <div class="partner-card reveal">
-      <div class="partner-copy">
-        <span class="partner-tag">
-          <img src="Fotky/loga/prospirio-white.png" alt="Prospirio Hub">
-          Pro majitele firem a sales manažery
-        </span>
-        <h2>Co byste ve firmě změnili, kdybyste byli na každé schůzce?</h2>
-        <p class="partner-lead">Prospirio Hub tam je za celý váš tým. Z přepisů schůzek složí celý kontext, odhalí vzorce a navrhne konkrétní kroky ke zlepšení.</p>
-        <div class="partner-actions">
-          <a href="prospirio-hub" class="btn btn-primary">Jak to funguje</a>
+<!-- JAK TO FUNGUJE: sticky scroll -->
+<section id="jak-to-funguje" class="pin-section">
+  <div class="pin-track" id="pin-track">
+    <div class="pin-sticky">
+      <div class="container pin-grid">
+        <div class="pin-left">
+          <span class="eyebrow">Řešení</span>
+          <h2 class="section-title">Zachytit. Pochopit. Napojit.</h2>
+          <p class="section-lead">Omi zachytí rozhovor. Inteligentní vrstva z něj vybere to podstatné a výstupy napojíme na vaše systémy.</p>
+          <ol class="pin-nav" aria-label="Kroky">
+            <li class="pin-progress" aria-hidden="true"><span id="pin-progress-fill"></span></li>
+            <li><button type="button" class="pin-nav-btn is-active" data-step="0"><span class="step-no">1</span><span><strong>Zachytit</strong><small>Rozhovor můžete vést naplno.</small></span></button></li>
+            <li><button type="button" class="pin-nav-btn" data-step="1"><span class="step-no">2</span><span><strong>Pochopit</strong><small>Inteligentní vrstva rozpozná, co je podstatné.</small></span></button></li>
+            <li><button type="button" class="pin-nav-btn" data-step="2"><span class="step-no">3</span><span><strong>Napojit</strong><small>Informace pokračují do vašich systémů.</small></span></button></li>
+          </ol>
         </div>
-        <ul class="partner-stats">
-          <li class="partner-stat-wide"><span class="partner-stat-value">100 %</span> viditelnost hovorů</li>
-          <li><span class="partner-stat-value">−20 %</span> kratší onboarding</li>
-          <li><span class="partner-stat-value">+25 %</span> přesnost prognóz</li>
-        </ul>
-      </div>
-      <div class="partner-visual">
-        <img src="Fotky/prospirio-hub-macbook.webp" alt="Analýza schůzek v aplikaci Prospirio Hub na notebooku" width="1400" height="1001" loading="lazy">
+        <div class="pin-right">
+          <article class="pin-step is-active" data-step="0">
+            <div class="pin-step-head"><span class="step-no">1</span>Zachytit</div>
+            <div class="pin-visual"><div class="pv-stage pv-capture">
+              <div class="pv-devices">
+                <figure class="pv-device pv-omi"><img src="Fotky/WebP Image.webp" alt="Nahrávací zařízení Omi" loading="lazy" width="1920" height="1920"><figcaption>Omi</figcaption></figure>
+                <figure class="pv-device pv-plaud"><img src="Fotky/plaud/plaud-note-front-transparent.webp" alt="Nahrávací zařízení Plaud Note Pro" loading="lazy" width="1000" height="1000"><figcaption>Plaud</figcaption></figure>
+              </div>
+              <div class="pv-wave" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span><span style="--i:16"></span><span style="--i:17"></span><span style="--i:18"></span><span style="--i:19"></span><span style="--i:20"></span><span style="--i:21"></span><span style="--i:22"></span><span style="--i:23"></span><span style="--i:24"></span><span style="--i:25"></span><span style="--i:26"></span><span style="--i:27"></span></div>
+              <div class="pv-rec"><span class="pv-rec-dot"></span>Nahrávám<span class="pv-rec-time">porada, online hovor i terén</span></div>
+            </div></div>
+            <div class="pin-step-copy">
+              <h3>Rozhovor můžete vést naplno.</h3>
+              <p>Omi zachytí schůzku, telefonát nebo návštěvu v kanceláři, online i v terénu.</p>
+              <ul class="how-list"><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zaznamená průběh rozhovoru</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zachová důležité detaily</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Připraví obsah pro další zpracování</li></ul>
+            </div>
+          </article>
+          <article class="pin-step" data-step="1">
+            <div class="pin-step-head"><span class="step-no">2</span>Pochopit</div>
+            <div class="pin-visual"><div class="pv-stage pv-understand">
+              <div class="pv-card pv-transcript">
+                <div class="pv-card-head">Přepis porady</div>
+                <p style="--d:0"><b>Pavel</b><mark>Začneme s jedním týmem.</mark><span class="pv-tag t-dec">Rozhodnutí</span></p>
+                <p style="--d:1"><b>Aneta</b><mark>Napojení CRM připravím do konce března.</mark><span class="pv-tag t-task">Úkol</span></p>
+                <p style="--d:2"><b>David</b><mark>Pilot spustíme 15. září.</mark><span class="pv-tag t-date">Termín</span></p>
+                <p style="--d:3"><b>Aneta</b><mark>Klienti se nejčastěji ptají na export dat.</mark><span class="pv-tag t-new">Nový poznatek</span></p>
+              </div>
+            </div></div>
+            <div class="pin-step-copy">
+              <h3>Inteligentní vrstva rozpozná, co je podstatné.</h3>
+              <p>Z rozhovoru vybere důležitá témata, rozhodnutí a souvislosti pro další práci.</p>
+              <ul class="how-list"><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Důležité detaily a souvislosti</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rozhodnutí včetně jejich důvodů</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Úkoly a další kroky</li></ul>
+            </div>
+          </article>
+          <article class="pin-step" data-step="2">
+            <div class="pin-step-head"><span class="step-no">3</span>Napojit</div>
+            <div class="pin-visual"><div class="pv-stage pv-connect">
+              <span class="pv-fly t-dec" style="--y:40px;--tx:268px;--ty:7px;--d:0">Rozhodnutí</span>
+              <span class="pv-fly t-new" style="--y:120px;--tx:268px;--ty:-73px;--d:1">Nový poznatek</span>
+              <span class="pv-fly t-task" style="--y:200px;--tx:268px;--ty:-15px;--d:2">Úkol</span>
+              <span class="pv-fly t-date" style="--y:280px;--tx:268px;--ty:43px;--d:3">Termín</span>
+              <div class="pv-sys" style="--y:14px;--d:0"><span class="pv-sys-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="2.5" y="4" width="17" height="14" rx="2" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><circle cx="7.5" cy="9.5" r="2.1" stroke="#3A3A6B" stroke-width="1.4" fill="none"/><path d="M4.6 15c0-1.8 1.3-2.7 2.9-2.7s2.9 0.9 2.9 2.7" stroke="#3A3A6B" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M13.5 8.5h3.5 M13.5 11.5h3.5 M13.5 14.5h2" stroke="#3A3A6B" stroke-width="1.3" stroke-linecap="round"/></svg></span><span><small>CRM záznam</small><strong>Rozhodnutí a poznatek uloženy</strong></span><span class="pv-ok"><svg width="11" height="11" viewBox="0 0 13 13"><path d="M3 6.6 L5.5 9.1 L10 3.9" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <div class="pv-sys" style="--y:152px;--d:2"><span class="pv-sys-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="3" y="4" width="4.6" height="14" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><rect x="9.2" y="4" width="4.6" height="9.5" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><rect x="15.4" y="4" width="4.6" height="11" rx="1.4" stroke="#3A3A6B" stroke-width="1.5" fill="none"/></svg></span><span><small>Úkol v projektovém nástroji</small><strong>Aneta: napojení CRM do 31. 3.</strong></span><span class="pv-ok"><svg width="11" height="11" viewBox="0 0 13 13"><path d="M3 6.6 L5.5 9.1 L10 3.9" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <div class="pv-sys" style="--y:290px;--d:3"><span class="pv-sys-icon"><svg width="20" height="20" viewBox="0 0 22 22"><rect x="2.5" y="4.5" width="17" height="13" rx="2" stroke="#3A3A6B" stroke-width="1.5" fill="none"/><path d="M3.5 6l7.5 6 7.5-6" stroke="#3A3A6B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><small>Follow-up e-mail</small><strong>Další kroky a termín pilotu</strong></span><span class="pv-ok"><svg width="11" height="11" viewBox="0 0 13 13"><path d="M3 6.6 L5.5 9.1 L10 3.9" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            </div></div>
+            <div class="pin-step-copy">
+              <h3>Informace pokračují do vašich systémů.</h3>
+              <p>Napojíme je na nástroje, ve kterých už pracujete, a celý tok nastavíme podle vašich procesů.</p>
+              <ul class="how-list"><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>CRM a klientská historie</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Projektové a úkolové nástroje</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Dokumenty, komunikace a znalostní báze</li></ul>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<template data-sekce="jak-puvodni">
 <!-- JAK TO FUNGUJE -->
 <section>
   <div class="container">
@@ -2572,9 +2843,366 @@ html.no-motion .how-visual * { animation: none !important; }
     </div>
   </div>
 </section>
+</template>
+
+<section class="section-soft" id="zmena">
+  <div class="container">
+    <div class="flip-grid2">
+      <div class="reveal">
+        <span class="eyebrow">Inteligentní paměť</span>
+        <h2 class="section-title">Důležité informace bývají skryté mezi řádky.</h2>
+        <p class="section-lead">Jednotlivé detaily začnou dávat smysl až ve spojení s tím, co zaznělo dříve. Inteligentní paměť je propojí a umožní vám se k nim vracet, ptát se na ně a využívat je při další práci.</p>
+        <div class="flip-list reveal-stagger">
+          <div class="flip-item" style="--i:0">
+            <h3>Podstatné nezapadne</h3>
+            <p>Důležité detaily, nápady a důvody rozhodnutí zůstávají spojené s kontextem, ve kterém zazněly.</p>
+          </div>
+          <div class="flip-item" style="--i:1">
+            <h3>Souvislosti se propojují</h3>
+            <p>Rozhovory o stejném klientovi, tématu nebo projektu postupně skládají ucelenější obraz.</p>
+          </div>
+          <div class="flip-item" style="--i:2">
+            <h3>Odpovědi z kontextu</h3>
+            <p>Zeptejte se na klienta nebo důležité téma. Inteligentní paměť propojí předchozí rozhovory a doporučí, na co se zaměřit dál.</p>
+          </div>
+          <div class="flip-item" style="--i:3">
+            <h3>Kontext pro vaše AI agenty</h3>
+            <p>Firemní paměť je zdroj, ze kterého můžou čerpat vaši AI asistenti a agenti. Odpovídají podle toho, co se ve firmě skutečně řeklo a rozhodlo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-visual reveal">
+        <img src="Fotky/intel.png" alt="Rozhovory se ukládají do inteligentní paměti, která propojuje informace v čase a vytváří dostupný kontext, souvislosti, rozhodnutí a know-how">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO: ZEPTEJTE SE FIREMNÍ PAMĚTI -->
+<section id="zeptejte-se" class="ask-section">
+  <div class="container ask-grid">
+    <div class="reveal">
+      <span class="eyebrow">Vyzkoušejte</span>
+      <h2 class="section-title">Zeptejte se firemní paměti</h2>
+      <p class="section-lead">Takhle dostane tým odpověď z historie porad a schůzek. I se zdrojem, ze kterého vychází. Vyberte otázku.</p>
+      <p class="ask-note">Ukázka s modelovými daty.</p>
+    </div>
+    <div class="ask-demo reveal" id="ask-demo">
+      <div class="ask-log" id="ask-log" aria-live="polite">
+        <p class="ask-empty">Vyberte jednu z otázek níže.</p>
+      </div>
+      <div class="ask-chips" role="group" aria-label="Ukázkové otázky">
+        <button type="button" class="ask-chip" data-q="0">Proč jsme v březnu změnili dodavatele?</button>
+        <button type="button" class="ask-chip" data-q="1">Co jsme slíbili klientovi na poslední schůzce?</button>
+        <button type="button" class="ask-chip" data-q="2">Které téma se na poradách opakuje?</button>
+        <button type="button" class="ask-chip" data-q="3">Kdo má na starosti napojení CRM?</button>
+      </div>
+      <div class="ask-input" aria-hidden="true">
+        <span>Zeptejte se na cokoli z porad a schůzek</span>
+        <span class="ask-send"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<template data-sekce="profese">
+
+
+<!-- FLIP -->
+<!-- VYTVOŘENO PRO SKUTEČNOU PRÁCI -->
+<section class="section-soft" id="scenare">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Inteligentní paměť v praxi</span>
+      <h2 class="section-title">Každá profese potřebuje pamatovat něco jiného.</h2>
+      <p class="section-lead">Inteligentní paměť z každého rozhovoru uchová to podstatné a postupně buduje know-how, ke kterému se můžete kdykoli vrátit.</p>
+      <a href="priklady" class="section-link">Zobrazit příklady z praxe
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="carousel reveal" data-carousel data-interval="4500">
+      <div class="work-cards carousel-track">
+        <!-- FOTKA: finanční poradce na schůzce s klientem -->
+        <article class="work-card">
+          <div class="work-media">
+            <img src="Fotky/obchodni-jednani.webp" alt="Finanční poradce na schůzce s klientem, na krku má nahrávací zařízení Omi" loading="lazy">
+          </div>
+          <div class="work-content">
+            <span class="work-badge">Finanční poradci</span>
+            <h3 class="work-headline">Ušetřete desítky minut před každou schůzkou</h3>
+            <div class="work-proof">
+              <p class="work-proof-now">Před schůzkou si vybavíte jen to, co jste si sami zapsali.</p>
+              <p class="work-proof-gain">Víte, co klient minule odmítl a jaké obavy se u něj opakují.</p>
+            </div>
+            <a href="/scenare/financni-poradci" class="btn work-case">Zobrazit scénář</a>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-media">
+            <img src="Fotky/makler.png" alt="Realitní makléř na prohlídce nemovitosti se zájemcem" loading="lazy">
+          </div>
+          <div class="work-content">
+            <span class="work-badge">Realitní makléři</span>
+            <h3 class="work-headline">Méně zbytečných prohlídek, rychlejší rozhodnutí</h3>
+            <div class="work-proof">
+              <p class="work-proof-now">Zájemce řekne, co chce, a rozhodne se podle něčeho jiného.</p>
+              <p class="work-proof-gain">Z hovorů vyjde, podle čeho se rozhoduje, i když to sám nepojmenuje.</p>
+            </div>
+            <a href="/scenare/realitni-maklery" class="btn work-case">Zobrazit scénář</a>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-media">
+            <img src="Fotky/ucetni.png" alt="Účetní při konzultaci s klientem" loading="lazy">
+          </div>
+          <div class="work-content">
+            <span class="work-badge">Daňoví a účetní poradci</span>
+            <h3 class="work-headline">Přestaňte hodiny dohledávat a urgovat podklady</h3>
+            <div class="work-proof">
+              <p class="work-proof-now">Sběr podkladů od klienta standardně zabere hodiny.</p>
+              <p class="work-proof-gain">Víte dopředu, které podklady u kterého klienta chybí opakovaně.</p>
+            </div>
+            <a href="/scenare/danovi-poradci" class="btn work-case">Zobrazit scénář</a>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-media">
+            <img src="Fotky/veterinar.png" alt="Veterinář při vyšetření zvířete s majitelem" loading="lazy">
+          </div>
+          <div class="work-content">
+            <span class="work-badge">Veterináři</span>
+            <h3 class="work-headline">Celý vývoj pacienta během jedné minuty</h3>
+            <div class="work-proof">
+              <p class="work-proof-now">Historie pacienta je roztříštěná do samostatných záznamů.</p>
+              <p class="work-proof-gain">Vidíte, které potíže se vracejí a co jim v minulosti předcházelo.</p>
+            </div>
+            <a href="/scenare/veterinari" class="btn work-case">Zobrazit scénář</a>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-media">
+            <img src="Fotky/doctor.png" alt="Lékař při konzultaci s pacientem v ordinaci" loading="lazy">
+          </div>
+          <div class="work-content">
+            <span class="work-badge">Lékaři a kliniky</span>
+            <h3 class="work-headline">Více času pacientovi, méně skládání historie</h3>
+            <div class="work-proof">
+              <p class="work-proof-now">Historii pacienta skládáte na začátku návštěvy z poznámek.</p>
+              <p class="work-proof-gain">Souhrn upozorní na změny a nesrovnalosti, které se snadno přehlédnou.</p>
+            </div>
+            <a href="/scenare/lekari-kliniky" class="btn work-case">Zobrazit scénář</a>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-media">
+            <img src="Fotky/psycholog.png" alt="Psycholog při terapeutickém sezení" loading="lazy">
+          </div>
+          <div class="work-content">
+            <span class="work-badge">Psychologové a psychoterapeuti</span>
+            <h3 class="work-headline">Připravte se na další sezení za pár minut</h3>
+            <div class="work-proof">
+              <p class="work-proof-now">Každé sezení zůstává v poznámkách samo za sebe.</p>
+              <p class="work-proof-gain">Uvidíte témata, která se u klienta vracejí, i když je pojmenuje jinak.</p>
+            </div>
+            <a href="/scenare/psychologove" class="btn work-case">Zobrazit scénář</a>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-media">
+            <img src="Fotky/projektant.png" alt="Architekt nad výkresy s klientem" loading="lazy">
+          </div>
+          <div class="work-content">
+            <span class="work-badge">Architekti a projektanti</span>
+            <h3 class="work-headline">Žádné přepracování kvůli zapomenuté dohodě</h3>
+            <div class="work-proof">
+              <p class="work-proof-now">Proč se rozhodlo takhle, dohledáváte hodiny v mailech a zápisech.</p>
+              <p class="work-proof-gain">Doložíte, kdo změnu vyžádal a s jakým zadáním, dřív než vznikne spor.</p>
+            </div>
+            <a href="/scenare/architekti-projektanti" class="btn work-case">Zobrazit scénář</a>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-media">
+            <img src="Fotky/autotechnik.png" alt="Příjem vozidla v autoservisu, mechanik se zákazníkem" loading="lazy">
+          </div>
+          <div class="work-content">
+            <span class="work-badge">Autoservisy</span>
+            <h3 class="work-headline">Kratší diagnostika, méně návratů se závadou</h3>
+            <div class="work-proof">
+              <p class="work-proof-now">Zadání pro mechanika vzniká od ruky a detaily v něm chybí.</p>
+              <p class="work-proof-gain">Poznáte, které závady se u stejného modelu opakují, a zkrátíte diagnostiku.</p>
+            </div>
+            <a href="/scenare/autoservisy" class="btn work-case">Zobrazit scénář</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-nav">
+        <button type="button" class="car-btn car-prev" aria-label="Předchozí">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="car-btn car-next" aria-label="Další">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- PARTNER: PROSPIRIO HUB -->
+<section class="partner-band" aria-labelledby="partner-title">
+  <div class="container">
+    <div class="partner-intro reveal">
+      <span class="eyebrow">Partnerské řešení</span>
+      <h2 id="partner-title">Zjistěte, proč se obchody vyhrávají nebo ztrácejí</h2>
+      <p>Inteligentní paměť zaměřená na výkon celého obchodního týmu.</p>
+    </div>
+    <div class="partner-card reveal">
+      <div class="partner-copy">
+        <span class="partner-tag">
+          <img src="Fotky/loga/prospirio-white.png" alt="Prospirio Hub">
+          Pro majitele firem a sales manažery
+        </span>
+        <h2>Co byste ve firmě změnili, kdybyste byli na každé schůzce?</h2>
+        <p class="partner-lead">Prospirio Hub tam je za celý váš tým. Z přepisů schůzek složí celý kontext, odhalí vzorce a navrhne konkrétní kroky ke zlepšení.</p>
+        <div class="partner-actions">
+          <a href="prospirio-hub" class="btn btn-primary">Jak to funguje</a>
+        </div>
+        <ul class="partner-stats">
+          <li class="partner-stat-wide"><span class="partner-stat-value">100 %</span> viditelnost hovorů</li>
+          <li><span class="partner-stat-value">−20 %</span> kratší onboarding</li>
+          <li><span class="partner-stat-value">+25 %</span> přesnost prognóz</li>
+        </ul>
+      </div>
+      <div class="partner-visual">
+        <img src="Fotky/prospirio-hub-macbook.webp" alt="Analýza schůzek v aplikaci Prospirio Hub na notebooku" width="1400" height="1001" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRACE -->
+<section class="section-soft" id="integrace">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Integrace</span>
+      <h2 class="section-title">Řešení napojíme na systémy, které už používáte</h2>
+      <p class="section-lead">Rozhodnutí, úkoly a důležitý kontext se dostanou přímo tam, kde řídíte klienty, projekty a provoz.</p>
+    </div>
+    <div class="integration-grid reveal reveal-stagger">
+      <div class="int-category" style="--i:0">
+        <h3><i></i>CRM</h3>
+        <div class="int-chips">
+          <span><img src="Fotky/loga/creatio.png" alt="">Creatio</span>
+          <span><img src="Fotky/loga/pipedrive.png" alt="">Pipedrive</span>
+          <span><img src="Fotky/loga/salesforce.png" alt="">Salesforce</span>
+          <template data-sekce="prospirio-integrace">
+                    <span><img src="Fotky/loga/prospirio-symbol.png" alt="">Prospirio Hub</span>
+          </template>
+        </div>
+      </div>
+      <div class="int-category" style="--i:1">
+        <h3><i></i>Úkoly a projekty</h3>
+        <div class="int-chips">
+          <span><img src="Fotky/loga/freelo.png" alt="">Freelo</span>
+          <span><img src="Fotky/loga/asana.png" alt="">Asana</span>
+          <span><img src="Fotky/loga/clickup.png" alt="">ClickUp</span>
+          <span><img src="Fotky/loga/notion.png" alt="">Notion</span>
+        </div>
+      </div>
+      <div class="int-category" style="--i:2">
+        <h3><i></i>Komunikace</h3>
+        <div class="int-chips">
+          <span><img src="Fotky/loga/google.png" alt="">Google Workspace</span>
+          <span><img src="Fotky/loga/microsoft365.png" alt="">Microsoft 365</span>
+          <span><img src="Fotky/loga/slack.png" alt="">Slack</span>
+          <span><img src="Fotky/loga/teams.png" alt="">Teams</span>
+        </div>
+      </div>
+      <div class="int-category" style="--i:3">
+        <h3><i></i>Automatizace a API</h3>
+        <div class="int-chips">
+          <span><img src="Fotky/loga/make.png" alt="">Make</span>
+          <span><img src="Fotky/loga/zapier.png" alt="">Zapier</span>
+          <span>Webhooky</span>
+          <span>Vlastní API</span>
+        </div>
+      </div>
+    </div>
+    <p class="int-more reveal">Tohle je jen nejčastější výběr, napojit umíme téměř jakýkoli nástroj.</p>
+  </div>
+</section>
+
+<!-- ZAŘÍZENÍ: MÁTE, NEBO NE? -->
+<section id="zarizeni">
+  <div class="container">
+    <div class="reveal dev-intro">
+      <span class="eyebrow">Zařízení</span>
+      <h2 class="section-title">Zařízení nemusíte kupovat znovu.</h2>
+      <p class="section-lead">Začneme s tím, co už máte. A když zatím nic nemáte, vhodné zařízení zajistíme a nastavíme.</p>
+    </div>
+    <div class="have reveal">
+      <div class="seg" role="tablist" aria-label="Máte nahrávací zařízení?">
+        <span class="seg-indicator" aria-hidden="true"></span>
+        <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" aria-controls="have-yes" id="have-yes-tab" data-have="0">Už nahrávací zařízení máme</button>
+        <button type="button" class="seg-btn" role="tab" aria-selected="false" aria-controls="have-no" id="have-no-tab" data-have="1">Zařízení zatím nemáme</button>
+      </div>
+      <div class="have-panels">
+        <div class="have-panel is-active" id="have-yes" role="tabpanel" aria-labelledby="have-yes-tab">
+          <div>
+            <h3>Napojíme to, co už používáte.</h3>
+            <p>Plaud, Omi nebo nahrávky z Teams, Zoomu a Google Meet. My se postaráme o zpracování a integrace do vašich systémů.</p>
+            <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="zarizeni-mame">Domluvit konzultaci</a>
+          </div>
+          <ul class="have-sources">
+            <li><img src="Fotky/plaud/plaud-note-front-transparent.webp" alt="" width="28" height="28" loading="lazy">Plaud</li>
+            <li><img src="Fotky/WebP Image.webp" alt="" width="28" height="28" loading="lazy">Omi</li>
+            <li><img src="Fotky/loga/teams.png" alt="" width="22" height="22" loading="lazy">Nahrávky z Teams</li>
+            <li><span class="have-mono">Z</span>Nahrávky ze Zoomu</li>
+            <li><img src="Fotky/loga/google.png" alt="" width="22" height="22" loading="lazy">Nahrávky z Google Meet</li>
+          </ul>
+        </div>
+        <div class="have-panel" id="have-no" role="tabpanel" aria-labelledby="have-no-tab" hidden>
+          <div>
+            <h3>Zajistíme Omi nebo Plaud.</h3>
+            <p>Doporučíme zařízení podle toho, kde a jak vaše týmy vedou rozhovory, nastavíme ho a zapojíme do vašich procesů.</p>
+            <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="zarizeni-nemame">Domluvit konzultaci</a>
+          </div>
+          <ul class="have-steps">
+            <li><span>1</span>Výběr zařízení podle typu rozhovorů</li>
+            <li><span>2</span>Nastavení, spárování a pravidla nahrávání</li>
+            <li><span>3</span>Zapojení do procesů a systémů</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="dev-show reveal">
+      <div class="dev-tabs" role="tablist" aria-label="Zařízení">
+        <button type="button" class="dev-tab is-active" role="tab" aria-selected="true" data-dev="0">Omi</button>
+        <button type="button" class="dev-tab" role="tab" aria-selected="false" data-dev="1">Plaud Note Pro</button>
+      </div>
+      <div class="dev-stages">
+        <figure class="dev-stage is-active" data-dev="0">
+          <div class="dev-img"><img src="Fotky/WebP Image.webp" alt="Nahrávací zařízení Omi na šňůrce" width="1920" height="1920" loading="lazy">
+            <ol class="hs-list"><li class="hs hs-l" style="--x:38;--y:12"><span class="hs-dot">1</span><span class="hs-label"><strong>Na krk nebo na ruku</strong>Šňůrka nebo náramek, ruce zůstanou volné.</span></li><li class="hs hs-r" style="--x:50;--y:52"><span class="hs-dot">2</span><span class="hs-label"><strong>Mikrofony s redukcí hluku</strong>Rozpozná mluvčí, ve výstupu je vidět, kdo co řekl.</span></li><li class="hs hs-l" style="--x:35;--y:60"><span class="hs-dot">3</span><span class="hs-label"><strong>10 až 14 hodin</strong>nahrávání na jedno nabití</span></li><li class="hs hs-r" style="--x:62;--y:66"><span class="hs-dot">4</span><span class="hs-label"><strong>25 jazyků včetně češtiny</strong>Průměr jen 2,5 cm.</span></li></ol>
+          </div>
+          <figcaption>Nositelné zařízení pro schůzky v kanceláři i v terénu.</figcaption>
+        </figure>
+        <figure class="dev-stage" data-dev="1" hidden>
+          <div class="dev-img"><img src="Fotky/plaud/plaud-note-front-transparent.webp" alt="Nahrávací zařízení Plaud Note Pro, pohled zepředu" width="1000" height="1000" loading="lazy">
+            <ol class="hs-list"><li class="hs hs-r" style="--x:52;--y:18"><span class="hs-dot">1</span><span class="hs-label"><strong>Přepínač režimů</strong>Osobní rozhovor nebo telefonní hovor.</span></li><li class="hs hs-l" style="--x:32;--y:40"><span class="hs-dot">2</span><span class="hs-label"><strong>Dva mikrofony</strong>Záběr do 3 metrů, zachytí celý stůl.</span></li><li class="hs hs-r" style="--x:72;--y:64"><span class="hs-dot">3</span><span class="hs-label"><strong>Tenký 3 mm</strong>Velikost kreditní karty, až 30 hodin nahrávání.</span></li><li class="hs hs-l" style="--x:40;--y:80"><span class="hs-dot">4</span><span class="hs-label"><strong>Na zadní stranu telefonu</strong>Magneticky se přichytí a zaznamená obě strany hovoru.</span></li></ol>
+          </div>
+          <figcaption>Karta do kapsy pro jednání, porady i telefonní hovory.</figcaption>
+        </figure>
+      </div>
+      <p class="dev-source">Parametry podle dokumentace výrobců.</p>
+    </div>
+  </div>
+</section>
 
 <!-- SKRYTÁ CENA -->
-<section id="skryta-cena" class="section-soft">
+<section id="kalkulacka" class="section-soft">
   <div class="container">
     <div class="reveal">
       <span class="eyebrow">Skrytá cena</span>
@@ -2584,21 +3212,29 @@ html.no-motion .how-visual * { animation: none !important; }
     <div class="cost-grid">
       <div class="calc-panel reveal">
         <div class="calc-row">
-          <label for="calc-people">Kolik lidí u vás jedná se zákazníky nebo vede schůzky <output id="calc-people-out">8</output></label>
-          <input type="range" id="calc-people" min="1" max="50" value="8">
+          <label for="calc-people">Kolik lidí u vás vede porady, schůzky nebo hovory <output id="calc-people-out">20</output></label>
+          <input type="range" id="calc-people" min="1" max="200" value="20">
         </div>
         <div class="calc-row">
-          <label for="calc-meetings">Schůzek či návštěv týdně na osobu <output id="calc-meetings-out">5</output></label>
-          <input type="range" id="calc-meetings" min="1" max="15" value="5">
+          <label for="calc-meetings">Schůzek či návštěv týdně na osobu <output id="calc-meetings-out">8</output></label>
+          <input type="range" id="calc-meetings" min="1" max="20" value="8">
         </div>
         <div class="calc-row">
           <label for="calc-minutes">Minut administrativy po každé z nich <output id="calc-minutes-out">20</output></label>
-          <input type="range" id="calc-minutes" min="5" max="45" step="5" value="20">
+          <input type="range" id="calc-minutes" min="5" max="60" step="5" value="20">
+        </div>
+        <div class="calc-row">
+          <label for="calc-rate">Hodinová cena člověka v Kč <output id="calc-rate-out">500 Kč</output></label>
+          <input type="range" id="calc-rate" min="200" max="3000" step="50" value="500">
         </div>
         <div class="calc-result">
           <span class="calc-caption">Čas strávený administrativou</span>
-          <div class="calc-number"><span id="calc-hours">0</span> <small>hodin měsíčně</small></div>
-          <p class="calc-days">To je zhruba <strong id="calc-days">0 pracovních dní</strong> každý měsíc, strávených přepisováním toho, co už jednou zaznělo.</p>
+          <div class="calc-number"><span id="calc-hours">231</span> <small>hodin měsíčně</small></div>
+          <p class="calc-days">To je zhruba <strong id="calc-days">29 pracovních dní</strong> každý měsíc, strávených přepisováním toho, co už jednou zaznělo.</p>
+          <div class="calc-money">
+            <div><span>Měsíčně</span><strong id="calc-czk-month">115 500 Kč</strong></div>
+            <div><span>Ročně</span><strong id="calc-czk-year">1 386 000 Kč</strong></div>
+          </div>
         </div>
       </div>
       <div>
@@ -2621,27 +3257,44 @@ html.no-motion .how-visual * { animation: none !important; }
               <p>Důležité zkušenosti vznikají v rozhovorech. Pokud zůstanou jen v hlavách a poznámkách, postupně se ztrácí jejich kontext.</p>
             </div>
           </div>
+          <template data-sekce="karta-crm">
+                    <div class="loss-item" style="--i:2">
+                      <div class="loss-icon">
+                        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 18V9m7 9V4m7 14v-6" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/></svg>
+                      </div>
+                      <div>
+                        <h3>CRM se plní pozdě. Rozhoduje se podle odhadů.</h3>
+                        <p>Když se informace zapisují až po schůzce, část se ztratí. Reporty pak vycházejí z paměti, ne z toho, co se skutečně stalo.</p>
+                      </div>
+                    </div>
+          </template>
           <div class="loss-item" style="--i:2">
             <div class="loss-icon">
-              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 18V9m7 9V4m7 14v-6" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6 3.5h7l4 4v11H6z" stroke="#1F1741" stroke-width="1.7" stroke-linejoin="round"/><path d="M13 3.5v4h4M9 12h5M9 15h3" stroke="#1F1741" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div>
-              <h3>CRM se plní pozdě. Rozhoduje se podle odhadů.</h3>
-              <p>Když se informace zapisují až po schůzce, část se ztratí. Reporty pak vycházejí z paměti, ne z toho, co se skutečně stalo.</p>
+              <h3>Přepis, který nikdo nečte, nic neřeší.</h3>
+              <p>Nahrávka ani přepis samy o sobě nepomůžou. Hodnota vzniká, až když se úkoly, rozhodnutí a souvislosti dostanou tam, kde s nimi tým pracuje.</p>
             </div>
           </div>
         </div>
+        <template data-sekce="dotaznik-odkaz">
+                <div class="cost-actions reveal">
+                  <a href="dotaznik" class="btn btn-ghost">Zjistit, kde začít
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <span class="cost-note">Jedna minuta · Bez registrace</span>
+                </div>
+        </template>
         <div class="cost-actions reveal">
-          <a href="dotaznik" class="btn btn-ghost">Zjistit, kde začít
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <span class="cost-note">Jedna minuta · Bez registrace</span>
+          <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="kalkulacka">Domluvit konzultaci</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<template data-sekce="koupit-omi">
 <!-- PRODUKT: KOUPIT -->
 <section id="produkt" hidden>
   <div class="container">
@@ -2708,7 +3361,9 @@ html.no-motion .how-visual * { animation: none !important; }
     </div>
   </div>
 </section>
+</template>
 
+<template data-sekce="sluzba-puvodni">
 <!-- IMPLEMENTACE OD PLEXIMY -->
 <section class="section-soft" id="implementace">
   <div class="container">
@@ -2733,7 +3388,9 @@ html.no-motion .how-visual * { animation: none !important; }
     </div>
   </div>
 </section>
+</template>
 
+<template data-sekce="proc-plexima-puvodni">
 <!-- PROČ PLEXIMA -->
 <section class="section-soft" id="proc-plexima">
   <div class="container trust-grid">
@@ -2774,14 +3431,70 @@ html.no-motion .how-visual * { animation: none !important; }
     </div>
   </div>
 </section>
+</template>
+
+<!-- PROČ PLEXIMA + SLUŽBA (spojeno) -->
+<section id="sluzba">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Proč Plexima</span>
+      <h2 class="section-title">Neprodáváme zařízení. Přinášíme výsledek.</h2>
+      <p class="section-lead">Vybereme proces, ve kterém nahrávání dává smysl, nastavíme potřebné integrace a pomůžeme s pilotním provozem.</p>
+    </div>
+    <div class="trust-cards trust-cards-4 reveal reveal-stagger">
+      <div class="trust-card" style="--i:0">
+        <div class="trust-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3v5m0 6v5M3 11h5m6 0h5" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="11" r="3" stroke="#1F1741" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Analýza</h3>
+        <p>Nejdřív pochopíme, jak vaše firma pracuje. Teprve potom navrhneme řešení.</p>
+      </div>
+      <div class="trust-card" style="--i:1">
+        <div class="trust-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="14" rx="2" stroke="#1F1741" stroke-width="1.8"/><path d="M3 9h16M8 9v9" stroke="#1F1741" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Integrace</h3>
+        <p>Propojíme CRM, ERP i interní aplikace tak, aby informace proudily tam, kde potřebujete.</p>
+      </div>
+      <div class="trust-card" style="--i:2">
+        <div class="trust-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3v5m0 6v5M3 11h5m6 0h5" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="11" r="3" stroke="#1F1741" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Automatizace</h3>
+        <p>Navrhujeme workflow, která předávají informace mezi systémy automaticky.</p>
+      </div>
+      <div class="trust-card" style="--i:3">
+        <div class="trust-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 18V9l7-5 7 5v9" stroke="#1F1741" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 18v-5h4v5" stroke="#1F1741" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Nasazení</h3>
+        <p>Pomůžeme s pilotním provozem, zaškolením i dlouhodobou podporou.</p>
+      </div>
+    </div>
+    <div class="service-panel reveal">
+      <div>
+        <h3>Informace z rozhovorů<br> zapojíme do další práce.</h3>
+        <p>Navrhneme celý workflow, nastavíme integrace a zajistíme, aby Omi zapadlo do způsobu práce vašeho týmu.</p>
+        <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="sluzba">Domluvit konzultaci</a>
+      </div>
+      <ul class="duo-list">
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Analýza procesů a návrh workflow</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Napojení na CRM, úkolové systémy a interní nástroje</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Automatizace přes Make, Zapier, Creatio nebo API</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Testování výstupů a zaškolení uživatelů</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#6EC1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nastavení pravidel pro nahrávání a práci s daty</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <!-- JAK KONZULTACE PROBÍHÁ -->
-<section id="konzultace">
+<section class="section-soft" id="konzultace">
   <div class="container">
     <div class="reveal">
       <span class="eyebrow">Bezplatná konzultace</span>
       <h2 class="section-title">Jak probíhá úvodní konzultace</h2>
-      <p class="section-lead">Během 60 minut zjistíte, kde z rozhovorů ztrácíte nejvíc hodnoty.</p>
+      <p class="section-lead">Během 30 minut zjistíte, kde z rozhovorů ztrácíte nejvíc hodnoty.</p>
     </div>
     <div class="consult-steps reveal reveal-stagger">
       <div class="consult-step" style="--i:0">
@@ -2806,64 +3519,14 @@ html.no-motion .how-visual * { animation: none !important; }
       </div>
     </div>
     <div class="consult-cta reveal">
-      <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener">Domluvit konzultaci</a>
+      <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="konzultace">Domluvit konzultaci</a>
     </div>
-  </div>
-</section>
-
-<!-- INTEGRACE -->
-<section id="integrace">
-  <div class="container">
-    <div class="reveal">
-      <span class="eyebrow">Integrace</span>
-      <h2 class="section-title">Řešení napojíme na systémy, které už používáte</h2>
-      <p class="section-lead">Rozhodnutí, úkoly a důležitý kontext se dostanou přímo tam, kde řídíte klienty, projekty a provoz.</p>
-    </div>
-    <div class="integration-grid reveal reveal-stagger">
-      <div class="int-category" style="--i:0">
-        <h3><i></i>CRM a obchod</h3>
-        <div class="int-chips">
-          <span><img src="Fotky/loga/creatio.png" alt="">Creatio</span>
-          <span><img src="Fotky/loga/pipedrive.png" alt="">Pipedrive</span>
-          <span><img src="Fotky/loga/salesforce.png" alt="">Salesforce</span>
-          <span><img src="Fotky/loga/prospirio-symbol.png" alt="">Prospirio Hub</span>
-        </div>
-      </div>
-      <div class="int-category" style="--i:1">
-        <h3><i></i>Úkoly a projekty</h3>
-        <div class="int-chips">
-          <span><img src="Fotky/loga/freelo.png" alt="">Freelo</span>
-          <span><img src="Fotky/loga/asana.png" alt="">Asana</span>
-          <span><img src="Fotky/loga/clickup.png" alt="">ClickUp</span>
-          <span><img src="Fotky/loga/notion.png" alt="">Notion</span>
-        </div>
-      </div>
-      <div class="int-category" style="--i:2">
-        <h3><i></i>Komunikace</h3>
-        <div class="int-chips">
-          <span><img src="Fotky/loga/google.png" alt="">Google Workspace</span>
-          <span><img src="Fotky/loga/microsoft365.png" alt="">Microsoft 365</span>
-          <span><img src="Fotky/loga/slack.png" alt="">Slack</span>
-          <span><img src="Fotky/loga/teams.png" alt="">Teams</span>
-        </div>
-      </div>
-      <div class="int-category" style="--i:3">
-        <h3><i></i>Automatizace a API</h3>
-        <div class="int-chips">
-          <span><img src="Fotky/loga/make.png" alt="">Make</span>
-          <span><img src="Fotky/loga/zapier.png" alt="">Zapier</span>
-          <span>Webhooky</span>
-          <span>Vlastní API</span>
-        </div>
-      </div>
-    </div>
-    <p class="int-more reveal">Tohle je jen nejčastější výběr, napojit umíme téměř jakýkoli nástroj.</p>
   </div>
 </section>
 
 <!-- PILOT -->
 <!-- FAQ -->
-<section class="section-soft" id="faq">
+<section id="faq">
   <div class="container">
     <div class="reveal">
       <span class="eyebrow">Časté otázky</span>
@@ -2871,12 +3534,16 @@ html.no-motion .how-visual * { animation: none !important; }
     </div>
     <div class="faq-list reveal">
       <details class="faq-item">
+        <summary>Můžou z firemní paměti čerpat naše AI nástroje?<span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <p class="faq-body">Ano. Firemní paměť zpřístupníme každému AI nástroji, který umí pracovat přes MCP nebo API. Vaši asistenti a agenti pak odpovídají podle toho, co se ve firmě skutečně řeklo a rozhodlo. Kdo a k jakým informacím má přístup, nastavíme společně s vámi.</p>
+      </details>
+      <details class="faq-item">
         <summary>Co znamená inteligentní paměť firmy?<span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
         <p class="faq-body">Není to jen přepis nebo zápis jedné schůzky. Důležité informace z rozhovorů zůstávají spojené s klientem, projektem nebo tématem, propojují se s dřívějším kontextem a dají se znovu využít při další práci. Podrobně to rozebíráme v článku <a href="jak-funguje-inteligentni-pamet" class="text-link">jak funguje inteligentní paměť ve firmě</a>.</p>
       </details>
       <details class="faq-item">
         <summary>Na jakém zařízení to běží?<span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
-        <p class="faq-body">Pracujeme se dvěma zařízeními. <a href="co-je-omi">Omi</a> se nosí na krku nebo na klipu, <a href="co-je-plaud">Plaud Note Pro</a> má velikost kreditní karty a zvládne i telefonní hovory. Hodnota řešení ale stojí hlavně na způsobu zpracování informací, automatizacích a napojení na vaše procesy. Ty navrhujeme tak, aby nebyly trvale závislé na jednom typu hardwaru.</p>
+        <p class="faq-body">Pracujeme se dvěma zařízeními. Omi se nosí na krku nebo na klipu, Plaud Note Pro má velikost kreditní karty a zvládne i telefonní hovory. Hodnota řešení ale stojí hlavně na způsobu zpracování informací, automatizacích a napojení na vaše procesy. Ty navrhujeme tak, aby nebyly trvale závislé na jednom typu hardwaru.</p>
       </details>
       <details class="faq-item">
         <summary>Potřebujeme k tomu předplatné?<span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
@@ -2894,8 +3561,9 @@ html.no-motion .how-visual * { animation: none !important; }
         <summary>Jak je to s nahráváním, souhlasem a GDPR?<span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
         <p class="faq-body">Nahrávání musí mít jasný účel a pravidla. Při návrhu řešení projdeme, kdy se nahrává, jak se řeší souhlas účastníků, kdo má přístup k výstupům a jak dlouho se data uchovávají. Připravíme technické podklady a konkrétní nastavení se následně posoudí podle vašeho provozu a právních požadavků.</p>
       </details>
-      <details class="faq-item">
+      <details class="faq-item" id="faq-data">
         <summary>Kam se rozhovory a výstupy ukládají?<span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="#1F1741" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <p class="faq-body"><strong>Data v EU.</strong> Databáze, přihlašování i soubory běží v regionu EU (Frankfurt). Šifrování AES‑256 v úložišti a TLS při přenosu, denní zálohy, poskytovatel platformy certifikovaný podle SOC 2 Type 2 a ISO 27001.</p>
         <p class="faq-body">Záleží na zvoleném nastavení a navazujících systémech. Před nasazením popíšeme tok dat od záznamu přes zpracování až po cílové úložiště, včetně přístupů, exportu, mazání a pravidel uchování. Výstupy mohou pokračovat například do CRM, úkolového nástroje, dokumentů nebo znalostní báze.</p>
       </details>
       <details class="faq-item">
@@ -2911,17 +3579,24 @@ html.no-motion .how-visual * { animation: none !important; }
 </section>
 
 <!-- FINAL CTA -->
-<section class="final-cta" id="kontakt">
+<section class="final-cta section-soft" id="kontakt">
   <div class="container reveal">
     <span class="eyebrow">Další krok</span>
-    <h2>Během 60 minut zjistíte, kde z rozhovorů ztrácíte nejvíc hodnoty.</h2>
+    <h2>Během 30 minut zjistíte, kde z rozhovorů ztrácíte nejvíc hodnoty.</h2>
     <p>Projdeme vybraný proces a navrhneme, jak důležité informace uchovat a zapojit do další práce.</p>
     <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-      <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener">Domluvit konzultaci</a>
-      <a href="dotaznik" class="btn btn-ghost">Zjistit, kde začít</a>
+      <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="zaver">Domluvit konzultaci</a>
+      <template data-sekce="dotaznik-odkaz">
+            <a href="dotaznik" class="btn btn-ghost">Zjistit, kde začít</a>
+      </template>
     </div>
   </div>
 </section>
+
+<!-- PŘILEPENÉ CTA NA MOBILU -->
+<div class="sticky-cta">
+  <a href="https://calendly.com/jakub-fryda-plexima/30min" class="btn btn-primary" target="_blank" rel="noopener" data-cta-location="sticky">Domluvit konzultaci</a>
+</div>
 
 <footer class="site-footer">
   <div class="container">
@@ -2931,10 +3606,13 @@ html.no-motion .how-visual * { animation: none !important; }
       </div>
       <nav class="footer-links" aria-label="Patičková navigace">
         <a href="#jak-to-funguje">Jak to funguje</a>
-        <a href="co-je-omi">Co je Omi</a>
-        <a href="co-je-plaud">Co je Plaud</a>
-        <a href="priklady">Příklady z praxe</a>
+        <template data-sekce="paticka-podstranky">
+                <a href="co-je-omi">Co je Omi</a>
+                <a href="co-je-plaud">Co je Plaud</a>
+                <a href="priklady">Příklady z praxe</a>
+        </template>
         <a href="jak-funguje-inteligentni-pamet">Jak funguje inteligentní paměť</a>
+        <a href="#integrace">Integrace</a>
         <a href="#faq">FAQ</a>
         <a href="kontakt">Kontakt</a>
       </nav>
@@ -3013,6 +3691,7 @@ html.no-motion .how-visual * { animation: none !important; }
   </div>
 </div>
 
+<template data-sekce="koupit-omi">
 <!-- MODAL: OBJEDNÁVKA -->
 <div class="modal-overlay" id="modal-objednavka" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="objednavka-title">
@@ -3080,7 +3759,9 @@ html.no-motion .how-visual * { animation: none !important; }
     </form>
   </div>
 </div>
+</template>
 
+<template data-sekce="exit-popup">
 <!-- Exit-intent popup -->
 <div class="exit-overlay" id="exit-intent" aria-hidden="true">
   <div class="exit-popup">
@@ -3098,7 +3779,9 @@ html.no-motion .how-visual * { animation: none !important; }
     <div class="exit-status" hidden></div>
   </div>
 </div>
+</template>
 
+<script src="/assets/homepage-sekce.js?v=7"></script>
 <script>
 (function () {
   var SUBSCRIBE_ENDPOINT = '/api/subscribe';
@@ -3203,65 +3886,82 @@ html.no-motion .how-visual * { animation: none !important; }
     }
   }
 
-  /* Calculator */
+  /* Calculator: hodiny měsíčně = lidé × schůzky × minuty × 4,33 / 60, výsledky se dopočítávají animovaně */
   var people = document.getElementById('calc-people');
   var meetings = document.getElementById('calc-meetings');
   var minutes = document.getElementById('calc-minutes');
+  var rate = document.getElementById('calc-rate');
   var hoursEl = document.getElementById('calc-hours');
   var daysEl = document.getElementById('calc-days');
-  var displayedHours = 0;
-  var animFrame;
+  var czkMonthEl = document.getElementById('calc-czk-month');
+  var czkYearEl = document.getElementById('calc-czk-year');
 
+  var czNumber = function (n, decimals) {
+    return n.toLocaleString('cs-CZ', { minimumFractionDigits: decimals || 0, maximumFractionDigits: decimals || 0 }).replace(/\s/g, ' ');
+  };
   var czechDays = function (d) {
+    if (d < 1) return 'méně než 1 pracovní den';
     if (d === 1) return '1 pracovní den';
     if (d >= 2 && d <= 4) return d + ' pracovní dny';
-    return d + ' pracovních dní';
+    return czNumber(d) + ' pracovních dní';
+  };
+
+  /* Count-up: plynule z aktuální hodnoty na novou, nikdy z nuly */
+  var shown = { hours: 231, days: 29, month: 115500 };
+  var target = { hours: 231, hoursDec: 0, days: 29, month: 115500 };
+  var countFrame = null;
+  var render = function (v) {
+    hoursEl.textContent = czNumber(v.hours, target.hoursDec);
+    daysEl.textContent = czechDays(v.days);
+    czkMonthEl.textContent = czNumber(v.month) + ' Kč';
+    czkYearEl.textContent = czNumber(v.month * 12) + ' Kč';
+  };
+  var animateTo = function () {
+    cancelAnimationFrame(countFrame);
+    if (reducedMotion) { shown = { hours: target.hours, days: target.days, month: target.month }; render(shown); return; }
+    var from = { hours: shown.hours, days: shown.days, month: shown.month };
+    var start = null;
+    var step = function (ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 450, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      var f = Math.pow(10, target.hoursDec);
+      shown.hours = Math.round((from.hours + (target.hours - from.hours) * e) * f) / f;
+      shown.days = target.days < 1 ? target.days : Math.round(from.days + (target.days - from.days) * e);
+      shown.month = Math.round((from.month + (target.month - from.month) * e) / 10) * 10;
+      if (p === 1) shown = { hours: target.hours, days: target.days, month: target.month };
+      render(shown);
+      if (p < 1) countFrame = requestAnimationFrame(step);
+    };
+    countFrame = requestAnimationFrame(step);
   };
 
   var updateCalc = function (animate) {
     document.getElementById('calc-people-out').textContent = people.value;
     document.getElementById('calc-meetings-out').textContent = meetings.value;
     document.getElementById('calc-minutes-out').textContent = minutes.value;
-    var target = Math.round(people.value * meetings.value * minutes.value * 4.3 / 60);
-    daysEl.textContent = czechDays(Math.round(target / 8));
-    if (reducedMotion || !animate) {
-      displayedHours = target;
-      hoursEl.textContent = target;
-      return;
-    }
-    cancelAnimationFrame(animFrame);
-    var start = displayedHours;
-    var startTime = null;
-    var step = function (ts) {
-      if (!startTime) startTime = ts;
-      var p = Math.min((ts - startTime) / 600, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      displayedHours = Math.round(start + (target - start) * eased);
-      hoursEl.textContent = displayedHours;
-      if (p < 1) animFrame = requestAnimationFrame(step);
-    };
-    animFrame = requestAnimationFrame(step);
+    document.getElementById('calc-rate-out').textContent = czNumber(+rate.value) + ' Kč';
+    var hours = people.value * meetings.value * minutes.value * 4.33 / 60;
+    // Malé hodnoty s jedním desetinným místem, aby se nikdy nezobrazila nula
+    target.hoursDec = hours < 10 ? 1 : 0;
+    target.hours = hours < 10 ? Math.max(0.1, Math.round(hours * 10) / 10) : Math.round(hours);
+    target.days = hours < 8 ? hours / 8 : Math.round(hours / 8);
+    target.month = Math.max(10, Math.round(target.hours * rate.value / 10) * 10);
+    if (animate) animateTo();
+    else { shown = { hours: target.hours, days: target.days, month: target.month }; render(shown); }
   };
 
-  [people, meetings, minutes].forEach(function (input) {
-    input.addEventListener('input', function () { updateCalc(true); });
+  var calcTouched = false;
+  [people, meetings, minutes, rate].forEach(function (input) {
+    input.addEventListener('input', function () {
+      updateCalc(true);
+      if (!calcTouched) {
+        calcTouched = true;
+        if (window.PleximaMereni) window.PleximaMereni.track('calculator_interaction', { calc_field: input.id });
+      }
+    });
   });
   updateCalc(false);
-
-  /* Count-up when calculator scrolls into view */
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    var calcPanel = document.querySelector('.calc-panel');
-    var counted = false;
-    var calcObserver = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting && !counted) {
-        counted = true;
-        displayedHours = 0;
-        updateCalc(true);
-        calcObserver.disconnect();
-      }
-    }, { threshold: 0.4 });
-    calcObserver.observe(calcPanel);
-  }
 
   /* How-it-works tabs with auto-rotation */
   var tabs = document.querySelectorAll('.how-tab');
@@ -3316,7 +4016,7 @@ html.no-motion .how-visual * { animation: none !important; }
     });
   });
 
-  if ('IntersectionObserver' in window && !reducedMotion) {
+  if (tabs.length && 'IntersectionObserver' in window && !reducedMotion) {
     var howSection = document.getElementById('jak-to-funguje');
     var rotationStarted = false;
     var howObserver = new IntersectionObserver(function (entries) {
@@ -4043,6 +4743,7 @@ html.no-motion .how-visual * { animation: none !important; }
 })();
 </script>
 
+<script src="/assets/homepage-interakce.js?v=7" defer></script>
 <script src="/assets/nav.js" defer></script>
 </body>
 </html>
